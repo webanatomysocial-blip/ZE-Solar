@@ -1,0 +1,253 @@
+/* ── Design Tokens ── */
+:root {
+  --white: #ffffff;
+  --black: #0a0a0a;
+  --ink-900: #031f25;
+  --ink-800: #0d2a2e;
+  --navy: #053a64;
+  --navy-deep: #01153c;
+  --blue: #007fe4;
+  --blue-light: #42bdff;
+  --bg: #C1DBE8;
+  --bg-soft: #ecf7ff;
+  --line: #cde0e9;
+  --grey: #667085;
+  --red: #ed2024;
+  --card-bg: rgba(255, 255, 255, 0.55);
+  --shadow-card: 0 .48px 1.64px -1px rgba(255,255,255,.25), 0 4px 13.6px -2px rgba(255,255,255,.36);
+  --maxw: 1400px;
+  --radius: 12px;
+  --font-display: "Geist", "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+}
+
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ink-900);
+  background: linear-gradient(160deg, #c5dff0 0%, #b8d6ea 40%, #c8e2ef 100%);
+  min-height: 100vh;
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+
+h1, h2, h3, h4, h5 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -.025em;
+  line-height: 1.15;
+}
+
+p { margin: 0; }
+section { position: relative; }
+
+/* ── Layout Utilities ── */
+.wrap { max-width: var(--maxw); margin-inline: auto; width: 100%;padding:20px }
+/* .pad  { padding-block: 96px; } */
+
+/* ── Eyebrow ── */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: -.01em;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+.eyebrow .sq { width: 8px; height: 8px; border-radius: 2px; background: #08546f; }
+.eyebrow.on-dark { color: #fff; }
+.eyebrow.on-dark .sq { background: #fff; }
+
+/* ── Divider ── */
+.h-divider {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, rgba(0,94,139,.15), var(--bg-soft));
+  margin-bottom: 10px;
+}
+.h-divider.short { width: 120px; }
+
+/* ── Section Title ── */
+.section-title {
+  font-size: clamp(24px, 3.2vw, 32px);
+  font-weight: 300;
+  color: var(--navy);
+  text-transform: capitalize;
+  letter-spacing: -.03em;
+  line-height: 1.25;
+}
+.section-title.on-dark { color: #fff; }
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  border-radius: 99px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.2;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: transform 0.28s cubic-bezier(0.34,1.56,0.64,1),
+              background 0.22s ease,
+              color 0.22s ease,
+              border-color 0.22s ease,
+              box-shadow 0.22s ease;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+.btn:hover { transform: translateY(-2px) scale(1.02); }
+.btn svg { transition: transform 0.28s ease; }
+.btn:hover svg { transform: translateX(4px); }
+.btn .ic { width: 12px; height: 12px; flex: none; }
+
+.btn-primary { background: var(--red); color: #fff; border-color: transparent; }
+.btn-primary:hover {
+  background: #fff;
+  color: #ed2024;
+  border-color: #ed2024;
+  box-shadow: 0 10px 30px rgba(237,32,36,.18);
+}
+.btn-primary .ic { transition: transform .28s ease, filter .28s ease; }
+.btn-primary:hover .ic {
+  transform: rotate(90deg);
+  filter: brightness(0);
+}
+
+.btn-secondary { background: #fff; color: var(--navy-deep); border-color: var(--line); }
+.btn-secondary:hover {
+  border-color: var(--navy);
+  box-shadow: 0 8px 20px -10px rgba(5,58,100,.35);
+}
+
+/* ── White Divider HR ── */
+.white-divider { border: none; height: 1px; background: #fff; width: 100%; margin: 60px 0; }
+
+/* ── Scroll Reveal ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.in { opacity: 1; transform: none; }
+
+/* ── Custom Cursor ── */
+#cur-dot, #cur-ring { display: none !important; }
+
+@media (pointer: coarse) {
+  #cur-dot, #cur-ring { display: none !important; }
+}
+
+/* ── Responsive helpers ── */
+.dt-only { display: inline !important; }
+.mob-only { display: none !important; }
+
+/* ── Toast / Status messages ── */
+.form-toast {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+.form-toast.success { display: flex; background: #e6f9ee; color: #1a7a3c; border: 1px solid #a3d9b4; }
+.form-toast.error   { display: flex; background: #fff0f0; color: #c0392b; border: 1px solid #f5a4a4; }
+
+/* ── Field validation ── */
+.cfield input.invalid,
+.cfield textarea.invalid,
+label input.invalid {
+  border-color: #ed2024 !important;
+  background: #fff5f5 !important;
+}
+.field-error {
+  font-size: 12px;
+  color: #ed2024;
+  margin-top: 4px;
+  display: none;
+}
+.field-error.show { display: block; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* @media (max-width: 1199px) {
+  .pad { padding: 60px 20px 0 20px; }
+} */
+
+@media (max-width: 640px) {
+  .dt-only { display: none !important; }
+  .mob-only { display: inline !important; }
+  .white-divider { margin: 0; }
+}
+
+html {
+  scroll-behavior: auto !important;
+}
+
+@media (max-width: 768px) {
+  section, .pad {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  .wrap, 
+  .about-stats-inner, 
+  .contact-inner, 
+  .hero-inner,
+  .inner {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+  header.nav {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+  footer, .footer {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+  /* Fix CTA Circle Text overlap on mobile - high specificity to win on all pages */
+  body section.cta .cta-center {
+    max-width: 220px !important;
+    width: 90% !important;
+  }
+  body section.cta .cta-center h2 {
+    font-size: clamp(14px, 4.2vw, 17px) !important;
+    max-width: 200px !important;
+    line-height: 1.35 !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  body section.cta .cta-center .btn {
+    padding: 8px 16px !important;
+    font-size: 14px !important;
+    gap: 8px !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+

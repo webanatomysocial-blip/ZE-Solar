@@ -1,0 +1,376 @@
+/* ── Page-specific styles — base tokens inherited from global.css ── */
+
+/* ==================== BLOG HERO ==================== */
+.blog-hero {
+    padding-top: 160px;
+    padding-bottom: 40px;
+    text-align: center;
+}
+
+.blog-hero .eyebrow {
+    margin-bottom: 16px;
+    justify-content: center;
+}
+
+.blog-hero .section-title {
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 400;
+    margin-bottom: 16px;
+    letter-spacing: -.03em;
+}
+
+.blog-hero p {
+    font-size: 18px;
+    color: var(--grey);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* ==================== BLOG LISTING GRID ==================== */
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+}
+
+.blog-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.blog-card:hover {
+    box-shadow: 0 12px 24px rgba(3, 31, 37, 0.1);
+}
+
+.blog-card-img {
+    height: 240px;
+    overflow: hidden;
+    position: relative;
+}
+
+.blog-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.blog-card:hover .blog-card-img img {
+    transform: scale(1.05);
+}
+
+.blog-card-content {
+    padding: 20px;;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.blog-meta {
+    font-size: 14px;
+    color: var(--grey);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.blog-card-title {
+    font-size: 24px;
+    font-family: var(--font-display);
+    font-weight: 500;
+    color: var(--navy-deep);
+    margin-bottom: 16px;
+    line-height: 1.3;
+}
+
+.blog-card-excerpt {
+    font-size: 16px;
+    color: var(--grey);
+    margin-bottom: 24px;
+    flex: 1;
+}
+
+.read-more {
+    font-weight: 600;
+    color: var(--blue);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    transition: color 0.2s ease;
+}
+
+.read-more:hover {
+    color: var(--navy-deep);
+}
+
+.read-more svg {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.2s ease;
+}
+
+.read-more:hover svg {
+    transform: translateX(4px);
+}
+
+/* ==================== BLOG POST DETAIL ==================== */
+.post-header {
+    padding-top: 160px;
+    padding-bottom: 40px;
+}
+
+.blog-content-section {
+    padding-top: 0 !important;
+    padding-bottom: 96px !important;
+}
+
+.faq-transparent {
+    background: transparent !important;
+    padding: 40px 0 0 0 !important;
+}
+
+.post-meta-top {
+    display: flex;
+    gap: 16px;
+    font-size: 14px;
+    color: var(--navy);
+    margin-bottom: 24px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.post-title {
+    font-size: clamp(32px, 5vw, 64px);
+    font-family: var(--font-display);
+    color: var(--navy-deep);
+    line-height: 1.1;
+    margin-bottom: 40px;
+    max-width: 900px;
+}
+
+.post-featured-img {
+    width: 100%;
+    height: 60vh;
+    min-height: 400px;
+    max-height: 700px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 64px;
+}
+
+.post-featured-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.post-content {
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 18px;
+    line-height: 1.8;
+    color: var(--ink-800);
+}
+
+.post-content h2 {
+    font-size: 32px;
+    margin: 48px 0 24px;
+    color: var(--navy-deep);
+}
+
+.post-content h3 {
+    font-size: 20px;
+    color: var(--navy-deep);
+    margin: 32px 0 16px;
+}
+
+/* ===================== FAQ ===================== */
+.faq-transparent {
+    background: transparent !important;
+    padding: 40px 0 0 0 !important;
+}
+
+.faq .titles {
+    display: flex;
+    flex-direction: column;
+    align-content: space-between !important;
+    justify-content: space-between !important;
+    gap: 16px;
+    margin-bottom: 64px;
+}
+
+.faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 700px;
+    margin-inline: auto;
+}
+
+.faq-item {
+    border: 1px solid #fff;
+    border-radius: 8px;
+    background: var(--bg-soft);
+    overflow: hidden;
+}
+
+.faq-q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 16px 20px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.faq-q::-webkit-details-marker {
+    display: none;
+}
+
+.faq-q h5 {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 300;
+    color: var(--navy);
+    letter-spacing: -.02em;
+    margin: 0;
+}
+
+.faq-icon {
+    position: relative;
+    width: 26px;
+    height: 26px;
+    flex: none;
+    border-radius: 50%;
+    transition: transform .3s ease;
+}
+
+.faq-icon::before,
+.faq-icon::after {
+    content: "";
+    position: absolute;
+    background: var(--navy);
+    border-radius: 3px;
+}
+
+.faq-icon::before {
+    width: 12px;
+    height: 1px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.faq-icon::after {
+    width: 1px;
+    height: 12px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+details[open] .faq-icon {
+    transform: rotate(135deg);
+}
+
+.faq-a {
+    padding: 0 20px 20px;
+}
+
+.faq-a .line {
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(90deg, var(--bg-soft), var(--line));
+    margin-bottom: 16px;
+}
+
+.faq-a p {
+    font-size: 16px;
+    color: var(--navy);
+    line-height: 1.5;
+    margin: 0;
+}
+
+.post-content p {
+    margin-bottom: 24px;
+}
+
+.post-content ul, .post-content ol {
+    margin-bottom: 24px;
+    padding-left: 24px;
+}
+
+.post-content li {
+    margin-bottom: 12px;
+}
+
+.post-content blockquote {
+    border-left: 4px solid var(--blue);
+    padding-left: 24px;
+    margin: 40px 0;
+    font-size: 22px;
+    font-style: italic;
+    color: var(--navy);
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 991px) {
+    .blog-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+.blog-card-content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+}
+
+@media (max-width: 767px) {
+    .blog-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .blog-hero {
+        padding-top: 120px;
+    }
+    
+    .post-header {
+        padding-top: 120px;
+    }
+    
+    .post-featured-img {
+        height: 40vh;
+        min-height: 300px;
+        margin-bottom: 24px;
+    }
+    
+.blog-card-content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+.wrap{
+    padding:20px;
+    padding-top:100px;
+    margin-bottom:-70px;
+}
+    .post-content {
+        font-size: 16px;
+    }
+    
+    .post-content h2 {
+        font-size: 28px;
+    }
+}
